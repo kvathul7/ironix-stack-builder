@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IRONIX: SEO + AI Search Audit (Athul)</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.4pt; line-height: 1.38; color: #161616; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2px; letter-spacing: .02em; }
+  h2 { font-size: 11.5pt; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #161616; text-transform: uppercase; letter-spacing: .05em; }
+  h3 { font-size: 10pt; margin: 10px 0 4px; }
+  p { margin: 0 0 6px; }
+  .meta { color: #555; margin-bottom: 8px; }
+  .box { background: #f2f2f0; border-left: 3px solid #161616; padding: 6px 9px; margin: 6px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
+  th, td { border: 1px solid #cfcfcf; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #161616; color: #fff; font-weight: 600; font-size: 8.8pt; }
+  td { font-size: 8.9pt; }
+  code { font-family: Consolas, monospace; font-size: 8.4pt; background: #efefef; padding: 0 2px; }
+  ul, ol { margin: 0 0 6px; padding-left: 17px; }
+  li { margin-bottom: 2px; }
+  .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; padding: 0 5px; border-radius: 3px; color: #fff; }
+  .hi { background: #1d6b3f; } .md { background: #9a6b00; } .lo { background: #666; }
+  .ok { color: #1d6b3f; font-weight: 700; } .no { color: #a22; font-weight: 700; }
+  .nobreak { break-inside: avoid; }
+  .small { font-size: 8.4pt; color: #444; }
+  pre { font-family: Consolas, monospace; font-size: 7.8pt; background: #f4f4f4; border: 1px solid #ddd; padding: 6px; white-space: pre-wrap; margin: 4px 0; }
+  .appendix { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>IRONIX: SEO + AI Search Audit</h1>
+<div class="meta">Athul · Web Development Technical Assessment, Round 02 · Reviewed 27 Nov 2026 · Site: ironix.in (Shopify)</div>
+
+<div class="box">
+<strong>Method and limits.</strong> I reviewed public pages only: the homepage, <code>robots.txt</code>, the sitemap index and its child sitemaps, all five sitemap pages plus <code>/pages/luxury</code> and <code>/pages/women</code>, the refund policy, and the public <code>collections.json</code> / <code>pages.json</code> endpoints. Product and collection URLs returned <strong>HTTP 429 and then 403</strong> to automated requests, so I could not inspect product-page markup. Points that depend on it are marked <em>verify</em>. I had no access to Search Console, analytics or the admin, and I make no claims about traffic or rankings.
+<br /><strong>Site snapshot:</strong> 14 product URLs (4 single "The Keeper" vests and 10 "The Keeper Combo" two-packs), 2 collections, 5 pages in the sitemap, 1 blog with no posts. Shopify also lists an agent sitemap (<code>sitemap_agentic_discovery.xml</code> → <code>/agents.md</code>).
+</div>
+
+<h2>1 · Audit: five highest-priority opportunities</h2>
+<table>
+<tr><th style="width:3%">#</th><th style="width:15%">Page / URL</th><th style="width:30%">What I observed</th><th style="width:24%">Why it matters</th><th style="width:28%">Proposed fix</th></tr>
+<tr>
+<td>1</td>
+<td><code>/products/the-keeper</code>, <code>-1</code>, <code>-2</code>, <code>-3</code> and the 10 <code>ribbed-vests-combo-*</code> URLs</td>
+<td>All 4 single products are titled <strong>"The Keeper"</strong> and all 10 combos <strong>"The Keeper Combo"</strong> (sitemap image titles, homepage card H3s). On the homepage, every product image alt is just "The Keeper" or "The Keeper Combo", including 20 different product photos. The single-product handles (<code>-1</code>, <code>-2</code>, <code>-3</code>) say nothing about colour.</td>
+<td>The title is the strongest on-page relevance signal. With 14 near-identical titles and no product type ("ribbed gym vest") or colour, these pages cannot match queries like "black ribbed gym vest men". They also compete with each other, and Google Shopping and AI agents cannot tell the variants apart.</td>
+<td>Use the pattern <em>The Keeper Ribbed Gym Vest – Black</em> and <em>The Keeper 2-Pack Ribbed Vests – Black + White</em>. Rename the handles (e.g. <code>the-keeper-ribbed-vest-black</code>) with "Create URL redirect" ticked. Give each image a colour- and view-specific alt text. Write a unique SEO title and meta description for each product.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/pages/faqs</code></td>
+<td>An unfinished note is live on the page: <em>"To be completed… [2 days from delivery]"</em>. The FAQ also contradicts the refund policy. The FAQ says prepaid refunds go "to the original payment method / Store Credit" and that charges are "communicated" later. The policy (11 Nov 2026) says voluntary returns get <strong>store credit only</strong>, with a <strong>flat ₹150</strong> fee and a <strong>48-hour</strong> window. The page also has no H1 and no meta description, its og:description is copied from the homepage, and the section numbering skips from 4 to 6.</td>
+<td>AI answer engines quote FAQ pages directly for questions like "IRONIX return policy". Contradictions lead to wrong AI answers and customer disputes, and a visible placeholder lowers perceived quality. Policy facts must be consistent before they go into structured data.</td>
+<td>Treat the refund policy as the single source of truth and rewrite those FAQ answers to match it (48 h, ₹150, store credit or exchange). Remove the placeholder. Add the H1 "IRONIX FAQs: Orders, Shipping & Returns", a unique meta description, and an answer about fabric and fit.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/</code> (homepage)</td>
+<td>The title says "Premium <strong>Streetwear</strong> & Gym Wear India", but the catalogue is only men's ribbed vests. The page has <strong>two H1s</strong>: "IRONIX" (logo) and "Black Friday Drop" (a seasonal heading). The visible text is about 350 words, mostly repeated price cards. No crawlable page states the fabric, weight/GSM, fit or care (checked on the homepage and FAQ).</td>
+<td>The homepage has the most link equity. A seasonal H1 and a broad "streetwear" title dilute its relevance. Search engines and AI tools can only describe and cite IRONIX using facts the site actually states.</td>
+<td>Change the title to "IRONIX | Ribbed Gym Vests for Men | Made in India". Make the logo a non-heading element and use one descriptive H1, with the campaign as an H2. Add a 120–200 word "Why The Keeper" block covering fabric, fit, sizes S–XL, care and "Made in India".</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Site-wide JSON-LD; product pages (<em>verify</em>)</td>
+<td>Every page has only a minimal <code>Organization</code> block (name, logo, url), and its <code>url</code> changes to the current page (e.g. <code>/pages/faqs</code>). There is no <code>WebSite</code>, contact point, <code>sameAs</code> or return policy markup. I could not inspect the product schema.</td>
+<td>Structured data makes price, availability and return terms machine-readable. It is what Google uses for merchant listing enhancements, and it states IRONIX as one consistent entity.</td>
+<td>Add a site-wide Organization + WebSite graph with <code>MerchantReturnPolicy</code>, and a <code>ProductGroup</code> with size variants on product pages. See section 4 for the snippet.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>/pages/luxury</code>, <code>/pages/women</code>, <code>/pages/wishlist</code>, <code>/blogs/news</code>, <code>/collections/rib-tanks</code></td>
+<td><code>luxury</code> and <code>women</code> are <code>noindex,nofollow</code> but linked from the site-wide navigation. <code>wishlist</code> (a utility page) is in the sitemap. The blog is in the sitemap with <strong>zero posts</strong>. Both collection descriptions are empty, and the collection named "The Keeper" duplicates the product name. og:image is served over <code>http://</code>.</td>
+<td>Empty and utility URLs waste crawl attention and send thin-content signals. Navigation links to noindex pages spend internal link equity. Empty collection pages miss category searches ("ribbed tank tops for men").</td>
+<td>Hide <code>wishlist</code> from search with the <code>seo.hidden</code> metafield. Remove the nav links until those pages launch. Rename the collection "Ribbed Gym Vests" and add 80–120 words of copy. Publish 3 guides or remove the blog link. Use an https share image.</td>
+</tr>
+</table>
+
+<h2>2 · Implementation plan (prioritised by impact ÷ effort)</h2>
+<table class="nobreak">
+<tr><th>Order</th><th>Task</th><th>Impact</th><th>Effort</th><th>How in Shopify</th></tr>
+<tr><td>1</td><td>Remove the FAQ placeholder and align the FAQ with the refund policy</td><td><span class="tag hi">High</span></td><td>30 min</td><td>Online Store → Pages / the theme FAQ section (the content is in sections, since <code>body_html</code> is empty). Add the H1 and the meta description under "Search engine listing".</td></tr>
+<tr><td>2</td><td>Product titles, handles, SEO titles and meta, image alts</td><td><span class="tag hi">High</span></td><td>2–3 h</td><td>Products → Bulk editor for titles and SEO fields. When editing a handle, keep "Create URL redirect" ticked. Edit alt text in each product's media editor (or with a Matrixify CSV). Afterwards, check the old URLs return 301.</td></tr>
+<tr><td>3</td><td>Homepage title, single H1, fact block</td><td><span class="tag hi">High</span></td><td>1–2 h</td><td>Online Store → Preferences (title and meta). In the header section (Dawn-style themes wrap the logo in an <code>In <code>sections/header.liquid</code>, change the index-only <code>&lt;h1&gt;</code> around the logo to a <code>&lt;div&gt;</code>.lt;h1In <code>sections/header.liquid</code>, change the index-only <code>&lt;h1&gt;</code> around the logo to a <code>&lt;div&gt;</code>.gt;</code> on the home page only), change that wrapper to a <code>In <code>sections/header.liquid</code>, change the index-only <code>&lt;h1&gt;</code> around the logo to a <code>&lt;div&gt;</code>.lt;divIn <code>sections/header.liquid</code>, change the index-only <code>&lt;h1&gt;</code> around the logo to a <code>&lt;div&gt;</code>.gt;</code>. Add a Rich text section to the homepage.</td></tr>
+<tr><td>4</td><td>Structured data (Organization, WebSite, ProductGroup)</td><td><span class="tag md">Med-High</span></td><td>½ day</td><td>Duplicate the live theme, add the 2 snippets, remove the theme's old Product markup, then validate (section 4) and publish.</td></tr>
+<tr><td>5</td><td>Index hygiene, collection copy, https og:image</td><td><span class="tag md">Medium</span></td><td>1 h</td><td>Set the <code>seo.hidden</code> metafield, edit the navigation menus, add collection descriptions, replace the social sharing image in theme settings.</td></tr>
+<tr><td>6</td><td>Size & fit guide page (HTML table) + 3 helpful guides</td><td><span class="tag md">Medium, long-term</span></td><td>2–3 days</td><td>A page template plus blog articles linked from product pages ("How a ribbed gym vest should fit", "Ribbed vest vs compression tank", "Care for rib knit").</td></tr>
+</table>
+<p class="small">Process: every theme change goes into a duplicate theme first and is previewed, validated, then published. After launch, watch Search Console (Pages, Merchant listings, 404s from renamed handles) for 2–4 weeks before judging the result.</p>
+
+<h2>3 · AI discovery: three practical steps</h2>
+<ol>
+<li><strong>Write the facts down once, in crawlable text, and keep them consistent.</strong> Put fabric composition, GSM, fit, a measurement table in HTML (not an image), care, delivery and return terms on product pages and the FAQ, with identical wording. Google AI Overviews and ChatGPT Search retrieve and summarise page text, so they can only cite what the page states, and the contradictions in finding 2 are exactly what makes AI answers wrong. <span class="ok">Sound practice.</span></li>
+<li><strong>Publish structured product data through official channels.</strong> Add JSON-LD (section 4) and connect the <em>Google &amp; YouTube</em> Shopify app to Merchant Center so free listings stay in sync with prices and stock. The fix in finding 1 matters here too: colour-specific titles feed straight into these channels and into Shopify's agent endpoints, which the site already advertises (<code>/agents.md</code>, UCP). <span class="ok">Sound for Google.</span> How ChatGPT and other assistants use merchant feeds is still changing, so I would not plan around it.</li>
+<li><strong>Make sure every engine can crawl and index the site, and monitor it.</strong> Verify Google Search Console and Bing Webmaster Tools and submit <code>sitemap.xml</code> to both. ChatGPT Search draws on third-party search indexes, and Bing has been reported as one. Today's <code>robots.txt</code> allows all crawlers, so keep it that way for Googlebot, Bingbot and OAI-SearchBot. Use URL Inspection after the changes. <span class="ok">Sound practice.</span></li>
+</ol>
+<table class="nobreak">
+<tr><th style="width:50%">Sound practice (documented by the search engines)</th><th>Unverified, so no guarantees</th></tr>
+<tr><td>Unique, descriptive titles; consistent facts; schema.org markup that follows Google's documentation; crawlable HTML; sitemaps; original, helpful content. Google says no special optimisation is needed for AI Overviews beyond these SEO fundamentals.</td>
+<td><code>llms.txt</code>: no major engine has confirmed using it, but it is cheap and optional. Apps that promise "AI citations". FAQPage schema as a rich-result tactic: since 2023 Google shows FAQ rich results mainly for government and health sites, so for IRONIX it would only be machine-readable markup. <strong>No one can guarantee inclusion in AI Overviews or ChatGPT answers.</strong></td></tr>
+</table>
+
+<h2>4 · Proof of execution: product + organisation JSON-LD</h2>
+<p><strong>What:</strong> two implementation-ready Liquid snippets in the GitHub repo, under <code>seo/snippets/</code>.
+<code>ironix-product-schema.liquid</code> outputs a <code>ProductGroup</code> (one per colour product) with one <code>Product</code> per size variant. Each variant has an <code>Offer</code> built from live Shopify data: INR price, strikethrough compare-at price, InStock/OutOfStock and SKU, plus GTIN if a barcode exists. <code>ironix-organization-schema.liquid</code> replaces the current minimal Organization block. It adds the legal name, the support email, a WebSite node and a <code>MerchantReturnPolicy</code> that matches the published policy (2 days, ₹150 fee, store credit or exchange).</p>
+<p><strong>Where it belongs:</strong> <code>snippets/</code> in the theme. Render the product snippet once in <code>sections/main-product.liquid</code> with <code>{% render 'ironix-product-schema', product: product %}</code>, and the organisation snippet in <code>layout/theme.liquid</code> on the home page only. First remove the theme's own Product markup (search for <code>structured_data</code> / <code>"@type": "Product"</code>) so each page has a single Product entity.</p>
+<p><strong>How I would verify it:</strong></p>
+<ol>
+<li>Before publishing: in the duplicate theme's preview, copy the rendered HTML into the Rich Results Test (Code tab) and the Schema Markup Validator. A rendered sample is included at <code>seo/examples/the-keeper.rendered.html</code> (sample IDs), and I checked that its JSON-LD parses.</li>
+<li>Check there are no errors and that the "Product snippets" and "Merchant listings" items are detected. Then compare price and availability against the page, including a sold-out size.</li>
+<li>After publishing: run the Rich Results Test on the live URL, use URL Inspection → Request indexing, and track the Merchant listings and Product snippets reports in Search Console for valid and invalid items.</li>
+</ol>
+<p class="small"><strong>AI disclosure:</strong> I used Claude (Anthropic) via Claude Code to automate the public-page crawl, draft this document and write the prototype code. I reviewed every finding against the downloaded pages and can explain all the code.</p>
+
+</body>
+</html>

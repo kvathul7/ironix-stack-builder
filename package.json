@@ -1,0 +1,11 @@
+{
+  "name": "ironix-stack-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototype mix-and-match bundle builder for IRONIX's The Keeper vest, with live tiered pricing.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

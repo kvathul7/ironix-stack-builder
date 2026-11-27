@@ -1,0 +1,80 @@
+{%- comment -%}
+  IRONIX product structured data (JSON-LD). Proof-of-execution for the SEO task.
+
+  WHERE IT GOES
+    Theme code > snippets/ironix-product-schema.liquid (this file)
+    Then in sections/main-product.liquid (or the theme's product section), add once:
+      {% render 'ironix-product-schema', product: product %}
+    Remove the theme's existing Product markup first so there is only one Product entity:
+    search the theme for  `structured_data`  and  `"@type": "Product"`.
+
+  WHY ProductGroup
+    Each IRONIX colour is a product and each size is a variant. Google supports ProductGroup
+    + hasVariant + variesBy for variant-rich products, which lets it understand
+    "The Keeper, Black, size M" as one variant of one product.
+
+  DATA SOURCES (all live Shopify data, nothing hard-coded except policy facts)
+    product.metafields.custom.colour_name   e.g. "Black"   (create it: Settings > Custom data)
+    product.metafields.custom.material      e.g. "Cotton-rich rib knit"  (fill with the real spec)
+    Return policy facts are taken from ironix.in/policies/refund-policy (11 Nov 2026):
+      48 hours from delivery, flat Rs. 150 per request, store credit or size exchange.
+{%- endcomment -%}
+{%- liquid
+  assign colour = product.metafields.custom.colour_name | default: product.selected_or_first_available_variant.option2
+  assign material = product.metafields.custom.material
+  assign group_id = product.id
+  assign desc = product.description | strip_html | strip_newlines | truncate: 500
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "@id": {{ canonical_url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "description": {{ desc | json }},
+  "url": {{ canonical_url | json }},
+  "brand": { "@type": "Brand", "name": "IRONIX" },
+  "productGroupID": {{ group_id | json }},
+  {%- if colour != blank %}"color": {{ colour | json }},{% endif %}
+  {%- if material != blank %}"material": {{ material | json }},{% endif %}
+  "audience": { "@type": "PeopleAudience", "suggestedGender": "male" },
+  "countryOfOrigin": "IN",
+  "variesBy": ["https://schema.org/size"{% if product.options.size > 2 %}, "https://schema.org/color"{% endif %}],
+  "image": [
+    {%- for image in product.images limit: 6 -%}
+      {{ image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "hasVariant": [
+    {%- for v in product.variants -%}
+    {
+      "@type": "Product",
+      "@id": {{ shop.url | append: v.url | append: '#variant' | json }},
+      "name": {{ product.title | append: ' - ' | append: v.title | json }},
+      "sku": {{ v.sku | default: v.id | json }},
+      {%- if v.barcode != blank %}"gtin": {{ v.barcode | json }},{% endif %}
+      "size": {{ v.option1 | json }},
+      {%- if colour != blank %}"color": {{ colour | json }},{% endif %}
+      "image": {{ v.featured_image | default: product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
+      "offers": {
+        "@type": "Offer",
+        "url": {{ shop.url | append: v.url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ v.price | divided_by: 100.0 | json }},
+        {%- if v.compare_at_price > v.price %}
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceType": "https://schema.org/StrikethroughPrice",
+          "price": {{ v.compare_at_price | divided_by: 100.0 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }}
+        },
+        {%- endif %}
+        "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@id": {{ shop.url | append: '/#organization' | json }} }
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

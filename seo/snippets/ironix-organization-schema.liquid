@@ -1,0 +1,49 @@
+{%- comment -%}
+  Replaces the minimal Organization JSON-LD currently on every page of ironix.in
+  (today it only has name, logo, url, and its "url" changes to the current page).
+  Render it once in layout/theme.liquid, and only on the home page:
+    {% if request.page_type == 'index' %}{% render 'ironix-organization-schema' %}{% endif %}
+
+  Facts come from public IRONIX pages (refund policy, FAQ). Add the real social profile URLs
+  to sameAs; leave out any you cannot confirm.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ shop.url | append: '/#organization' | json }},
+      "name": "IRONIX",
+      "legalName": "IRONIX ATHLEISURE PRIVATE LIMITED",
+      "url": {{ shop.url | json }},
+      "logo": {{ settings.logo | image_url: width: 512 | prepend: 'https:' | json }},
+      "description": "IRONIX makes premium ribbed gym vests and activewear for men, designed and made in India.",
+      "email": "support@ironix.in",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "support@ironix.in", "areaServed": "IN" },
+      "sameAs": [
+        {%- comment -%} e.g. "https://www.instagram.com/<handle>/" {%- endcomment -%}
+      ],
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "IN",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 2,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnShippingFees",
+        "returnShippingFeesAmount": { "@type": "MonetaryAmount", "value": 150, "currency": "INR" },
+        "refundType": ["https://schema.org/StoreCreditRefund", "https://schema.org/ExchangeRefund"],
+        "merchantReturnLink": {{ shop.url | append: '/policies/refund-policy' | json }}
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ shop.url | append: '/#website' | json }},
+      "url": {{ shop.url | json }},
+      "name": "IRONIX",
+      "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
+</script>

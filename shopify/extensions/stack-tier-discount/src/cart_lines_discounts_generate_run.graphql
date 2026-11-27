@@ -1,0 +1,28 @@
+# Input query for the tiered "Ladder" discount (Shopify Discount Function API).
+# SKETCH: scaffold the real extension with `shopify app generate extension` (Discount template)
+# and check field names against the API version it generates.
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity { amount }
+        compareAtAmountPerQuantity { amount }
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            # Only single Keeper vests count toward the ladder. Combo products are already
+            # discounted, so they are not tagged.
+            inLadder: hasAnyTag(tags: ["ladder-eligible"])
+          }
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+  }
+}

@@ -1,0 +1,46 @@
+{%- comment -%} Generated from index.html (main + slot template). The theme header and cart drawer are used. {%- endcomment -%}
+  <main class="builder" id="builder">
+    <section class="preview" aria-label="Your stack preview">
+      <p class="eyebrow">The Ladder · Build your stack</p>
+      <h1>Mix any colours. Pick a size per vest.<br />The more you stack, the more you save.</h1>
+      <div class="stack-preview" id="stackPreview" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-label="Stack builder">
+      <ol class="ladder" id="ladder" aria-label="Discount tiers"></ol>
+      <p class="nudge" id="nudge" aria-live="polite"></p>
+
+      <ul class="slots" id="slots"></ul>
+
+      <button class="add-slot" id="addSlot" type="button">+ Add another vest</button>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+
+      <ul class="messages" id="messages" aria-live="assertive"></ul>
+
+      <button class="cta" id="addToCart" type="button">Add stack to cart</button>
+
+      <details class="dev">
+        <summary>Developer view: what gets sent to Shopify</summary>
+        <pre id="payload"></pre>
+      </details>
+    </section>
+  </main>
+
+  <template id="slotTpl">
+    <li class="slot">
+      <div class="slot-head">
+        <span class="slot-title"></span>
+        <button class="remove" type="button">Remove</button>
+      </div>
+      <div class="row">
+        <span class="label">Colour</span>
+        <div class="swatches" role="radiogroup"></div>
+      </div>
+      <div class="row">
+        <span class="label">Size</span>
+        <div class="sizes" role="radiogroup"></div>
+      </div>
+      <p class="slot-note"></p>
+    </li>
+  </template>

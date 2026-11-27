@@ -1,5 +1,8 @@
 # IRONIX: Technical Assessment (Round 02), Athul
 
+**Live demo:** https://kvathul7.github.io/ironix-stack-builder/  
+**SEO analysis (PDF):** https://kvathul7.github.io/ironix-stack-builder/docs/IRONIX_SEO_Analysis_Athul.pdf
+
 This repository holds both parts of the assessment:
 
 | Part | Where |
